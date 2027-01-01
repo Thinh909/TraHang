@@ -1,9 +1,8 @@
-﻿using System.Globalization;
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
-using var cn = new SqliteConnection("Data Source=QuanLyGia.db");
+using var cn = new SqliteConnection("Data Source=HoaDon.db");
 cn.Open();
 
 TaoDuLieu();
@@ -13,12 +12,13 @@ void TaoDuLieu()
 
     cmd.CommandText = """
         CREATE TABLE IF NOT EXISTS HoaDon(
-            MaHD TEXT PRIMARY KEY,
+            MaHD TEXT NOT NULL,
             TenSP TEXT NOT NULL,
             SoLuong INTEGER NOT NULL CHECK (SoLuong > 0),
             TGMua TEXT NOT NULL,
-            Gia INTEGER NOT NULL CHECK (Gia > 0)
-            ThanhTien INTEGER NOT NULL CHECK (ThanhTien > 0)
+            Gia INTEGER NOT NULL CHECK (Gia > 0),
+            ThanhTien INTEGER NOT NULL CHECK (ThanhTien > 0),
+            PRIMARY KEY (MaHD, TenSP)
         );
 
         INSERT OR IGNORE INTO HoaDon
